@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><style id="boot">html{background:#fdeaec}body{visibility:hidden}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en"><head><script>if(location.protocol==='http:'&&!['localhost','127.0.0.1',''].includes(location.hostname))location.replace('https:'+location.href.slice(5))</script><style id="boot">html{background:#fdeaec}body{visibility:hidden}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A little surprise for you</title>
 <meta name="claude:search" content="A passcode-locked interactive birthday gift in red gingham scrapbook style: a bunny and puppy, gift boxes, candles, hanging photos, balloons to pop, a bouquet, a letter and music.">
 <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Dancing+Script:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -296,7 +296,7 @@ $('#bk').style.display=hist.length?'block':'none';if(['hb','end','hug','ny'].inc
 if(n=='letter'){seen.add(n);const l=$('#lt'),t=Array.from(D.l);let i=0;const tick=()=>{if(!l.isConnected)return;l.textContent=t.slice(0,i+=2).join('');if(i<t.length)setTimeout(tick,45)};tick()}
 if(n=='cake'||n=='mem')seen.add(n)};
 draw();fit();if(!same)enter(n)}
-function fit(){const el=M.firstElementChild;if(!el)return;el.style.zoom=1;const c=getComputedStyle(M),room=M.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),wide=M.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);el.style.zoom=Math.max(.75,Math.min(room/el.offsetHeight,wide/el.offsetWidth,1.8))}
+function fit(){const el=M.firstElementChild;if(!el)return;el.style.zoom=1;const c=getComputedStyle(M),room=M.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),wide=M.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);el.style.zoom=Math.max(.75,Math.min(room/el.offsetHeight,wide/el.offsetWidth,innerWidth>=700?1:1.8))}
 addEventListener('resize',fit);document.fonts.ready.then(fit);
 // each page arrives in its own way (transform and opacity only, so it stays smooth)
 const soft=t=>[{transform:t,opacity:.35},{transform:'none',opacity:1}],shake=['none','translateX(-10px)','translateX(8px)','translateX(-4px)','none'].map(t=>({transform:t}));
@@ -711,4 +711,4 @@ if(t>9.6){m.querySelector('#rep').hidden=false;return false}})}
 new MutationObserver(()=>{const a=m.querySelector('.st2:not([data-r])');if(a){a.dataset.r=1;setTimeout(()=>shopStory(a),600)}const c=m.querySelector('.ck2:not([data-r])');if(c){c.dataset.r=1;setTimeout(()=>cakeStory(c),600)}}).observe(m,{childList:true,subtree:true});
 addEventListener('click',e=>{if(e.target.id=='acc'){e.target.hidden=true;accept(m.querySelector('.st2'))}if(e.target.id=='rep'){e.target.hidden=true;const c=m.querySelector('.ck2');c.querySelector('#gap').setAttribute('opacity',0);cakeStory(c)}},true)})();
 </script>
-</body></html>
+<style>@media(min-width:700px){main{width:min(480px,94vw)!important;max-width:480px!important;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important}#bk{left:calc(50% - 228px)!important}#mu{right:calc(50% - 228px)!important}}</style></body></html>
