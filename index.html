@@ -602,15 +602,16 @@ new MutationObserver(swap).observe(m,{childList:true,subtree:true});swap()})();
 S.ny=()=>`<section class="nyx"><canvas id="nyc" aria-label="Fireworks for 2027"></canvas><button class="ny-primary" data-go="nyletter">Read my letter →</button><button class="ny-quiet" data-go="hub">← Back to our surprises</button></section>`;
 addEventListener('click',e=>{if(e.target.closest('[data-go=ny]')){a.currentTime=0;a.play().catch(()=>{})}},true);
 function scene(c){const x=c.getContext('2d'),d=Math.min(devicePixelRatio,2),W=c.clientWidth,H=c.clientHeight;c.width=W*d;c.height=H*d;x.scale(d,d);
+const big=document.documentElement.classList.contains('desk'),K=big?Math.max(1,H/400):1;
 const R=Math.random,COL=['#ffd36e','#ff7fa8','#8fd3ff','#c9a6ff','#fff1c4','#ff9f68'],pick=()=>COL[R()*COL.length|0];
 const stars=Array.from({length:90},()=>[R()*W,R()*H*.6,R()*1.3+.3,R()*6]);
 const city=[];for(let i=0,X=0;X<W;i++){const w=18+R()*30;city.push([X,w,H*(.08+R()*.13),Array.from({length:14},()=>[R(),R(),R()<.6])]);X+=w+2}
 const lamps=Array.from({length:9},()=>[R()*W,R()*H,.3+R()*.5,R()*6]);
 const t2=document.createElement('canvas');t2.width=W|0;t2.height=110;const q=t2.getContext('2d');q.font=`bold ${Math.min(96,W*.25)}px Georgia`;q.textAlign='center';q.textBaseline='middle';q.fillText('2027',W/2,55);
-const px=q.getImageData(0,0,t2.width,110).data,digits=[];for(let y=0;y<110;y+=4)for(let X=0;X<t2.width;X+=4)if(px[(y*t2.width+X)*4+3]>128)digits.push([X,y+H*.17,R()*W,H+R()*80,R()]);
+const px=q.getImageData(0,0,t2.width,110).data,digits=[];for(let y=0;y<110;y+=4)for(let X=0;X<t2.width;X+=4)if(px[(y*t2.width+X)*4+3]>128)digits.push([W/2+(X-W/2)*K,(big?H*.08:H*.17)+y*K,R()*W,H+R()*80,R()]);
 let parts=[],rockets=[],next=3.1,n=0;const t0=performance.now();
-const burst=(X,Y,heart)=>{const col=pick(),N=heart?90:70;for(let i=0;i<N;i++){const g=i/N*6.283;let vx,vy;if(heart){vx=16*Math.sin(g)**3*.16;vy=-(13*Math.cos(g)-5*Math.cos(2*g)-2*Math.cos(3*g)-Math.cos(4*g))*.16}else{const s=R()*.3+.9,v=(i%2?2.7:1.7)*s;vx=Math.cos(g)*v;vy=Math.sin(g)*v}parts.push({x:X,y:Y,vx,vy,l:1,c:heart?'#ff6f9c':col})}};
-function couple(t){const u=Math.min(W/360,1.15),lean=Math.min(1,Math.max(0,(t-1)/3)),e=lean*lean*(3-2*lean),breathe=Math.sin(t*1.6)*1.2;
+const burst=(X,Y,heart)=>{const col=pick(),N=heart?90:70;for(let i=0;i<N;i++){const g=i/N*6.283;let vx,vy;if(heart){vx=16*Math.sin(g)**3*.16;vy=-(13*Math.cos(g)-5*Math.cos(2*g)-2*Math.cos(3*g)-Math.cos(4*g))*.16}else{const s=R()*.3+.9,v=(i%2?2.7:1.7)*s;vx=Math.cos(g)*v;vy=Math.sin(g)*v}parts.push({x:X,y:Y,vx:vx*K,vy:vy*K,l:1,c:heart?'#ff6f9c':col})}};
+function couple(t){const u=big?H/460:Math.min(W/360,1.15),lean=Math.min(1,Math.max(0,(t-1)/3)),e=lean*lean*(3-2*lean),breathe=Math.sin(t*1.6)*1.2;
 x.save();x.translate(W/2,H);x.scale(u,u);x.fillStyle='#07060f';x.fillRect(-W,-52,2*W,60);x.fillStyle='#2a2244';x.fillRect(-W,-52,2*W,3);
 const body=(X,top,w)=>{x.beginPath();x.moveTo(X-w,-50);x.quadraticCurveTo(X-w,top,X-14,top-6);x.lineTo(X+14,top-6);x.quadraticCurveTo(X+w,top,X+w,-50);x.fill()};
 x.fillStyle='#0d0b1c';x.shadowColor='#ffb38a';x.shadowBlur=9;
@@ -631,16 +632,16 @@ x.globalCompositeOperation='lighter';
 rockets=rockets.filter(r=>{r.y-=7;x.fillStyle='#ffe9b0';x.fillRect(r.x,r.y,2,12);if(r.y<=r.ty){burst(r.x,r.y,r.h);return false}return true});
 parts=parts.filter(p=>(p.l-=.012)>0);for(const p of parts){const ox=p.x,oy=p.y;p.vx*=.975;p.vy=p.vy*.975+.022;p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.l;x.strokeStyle=p.c;x.lineWidth=2.2*p.l+.4;x.beginPath();x.moveTo(ox-p.vx*2,oy-p.vy*2);x.lineTo(p.x,p.y);x.stroke()}
 x.globalAlpha=1;x.globalCompositeOperation='source-over';
-if(t>5.1){const cx=W/2,cy=H*.17+55;x.globalCompositeOperation='lighter';
+if(t>5.1){const cx=W/2,cy=(big?H*.08:H*.17)+55*K;x.globalCompositeOperation='lighter';
 if(t<6){const k=(t-5.1)/.9,y=H-60+(cy-H+60)*(1-(1-k)**2);x.fillStyle='#ffe9b0';for(let i=0;i<9;i++){x.globalAlpha=1-i/9;x.beginPath();x.arc(cx+Math.sin(i+t*20)*1.5,y+i*8,3-i*.25,0,7);x.fill()}}
 else{const k=Math.min(1,(t-6)/1.5),e=1-(1-k)**4,HUE=['#ff6f9c','#ffd36e','#ff9fc0','#fff1c4'];if(t<6.5){x.globalAlpha=(6.5-t)*2;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,(t-6)*120,0,7);x.fill()}
 for(const[tx,ty,sx,sy,r]of digits){const X=cx+(tx-cx)*e,Y=cy+(ty-cy)*e-Math.sin(k*3.14)*14*r,col=HUE[r*4|0];
 if(k<1){x.globalAlpha=1-k*.7;x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();x.moveTo(cx+(X-cx)*.7,cy+(Y-cy)*.7);x.lineTo(X,Y);x.stroke()}
-x.globalAlpha=.75+.25*Math.sin(t*7+r*40);x.fillStyle=col;x.beginPath();x.arc(X,Y,1.9,0,7);x.fill();if(k==1&&Math.sin(t*3+r*90)>.985){x.fillStyle='#fff';x.fillRect(X-5,Y-.6,10,1.2);x.fillRect(X-.6,Y-5,1.2,10)}}}
+x.globalAlpha=.75+.25*Math.sin(t*7+r*40);x.fillStyle=col;x.beginPath();x.arc(X,Y,1.9*K,0,7);x.fill();if(k==1&&Math.sin(t*3+r*90)>.985){x.fillStyle='#fff';x.fillRect(X-5,Y-.6,10,1.2);x.fillRect(X-.6,Y-5,1.2,10)}}}
 x.globalAlpha=1;x.globalCompositeOperation='source-over'}
 x.textAlign='center';x.fillStyle='#fff';
 if(t<3){const s=1+(1-t%1)*.5;x.globalAlpha=1-t%1*.6;x.font=`700 ${90*s}px Georgia`;x.fillText(3-(t|0),W/2,H*.38);x.globalAlpha=1}
-if(t>7.5){x.globalAlpha=Math.min(1,(t-7.5)/1.5);x.font=`italic ${Math.min(32,W*.075)}px Georgia,serif`;x.fillStyle='#ffd9e4';x.fillText('Happy New Year, my Ireen',W/2,H*.43,W-20);x.globalAlpha=1}
+if(t>7.5){x.globalAlpha=Math.min(1,(t-7.5)/1.5);x.font=`italic ${big?H*.065:Math.min(32,W*.075)}px Georgia,serif`;x.fillStyle='#ffd9e4';x.fillText('Happy New Year, my Ireen',W/2,big?H*.12+110*K:H*.43,W-20);x.globalAlpha=1}
 couple(t);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
 new MutationObserver(()=>{const c=m.querySelector('#nyc');if(c&&!c.dataset.r){c.dataset.r=1;requestAnimationFrame(()=>scene(c))}}).observe(m,{childList:true,subtree:true})})();
@@ -711,4 +712,110 @@ if(t>9.6){m.querySelector('#rep').hidden=false;return false}})}
 new MutationObserver(()=>{const a=m.querySelector('.st2:not([data-r])');if(a){a.dataset.r=1;setTimeout(()=>shopStory(a),600)}const c=m.querySelector('.ck2:not([data-r])');if(c){c.dataset.r=1;setTimeout(()=>cakeStory(c),600)}}).observe(m,{childList:true,subtree:true});
 addEventListener('click',e=>{if(e.target.id=='acc'){e.target.hidden=true;accept(m.querySelector('.st2'))}if(e.target.id=='rep'){e.target.hidden=true;const c=m.querySelector('.ck2');c.querySelector('#gap').setAttribute('opacity',0);cakeStory(c)}},true)})();
 </script>
-<style>@media(min-width:700px){main{width:min(480px,94vw)!important;max-width:480px!important;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important}#bk{left:calc(50% - 228px)!important}#mu{right:calc(50% - 228px)!important}}</style></body></html>
+<style>@media(min-width:700px){main{width:min(480px,94vw)!important;max-width:480px!important;left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important}#bk{left:calc(50% - 228px)!important}#mu{right:calc(50% - 228px)!important}}</style><style id="desk-css">
+html.desk body{padding:54px 24px 18px}
+html.desk main:has(.s-letter){padding:6px 16px!important}
+html.desk .s-letter{gap:6px}
+html.desk main{width:100%!important;max-width:none!important;margin:0!important;padding:14px 28px!important;overflow:hidden}
+html.desk #bk{left:28px!important}html.desk #mu{right:28px!important}
+html.desk .s{width:1120px;max-width:none;flex:none;gap:18px;margin:auto}
+html.desk .s.two-col{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:center}
+html.desk .dl,html.desk .dr{display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0;width:100%}
+html.desk .s h1{font-size:68px!important;line-height:1.2}
+html.desk .s-hb h1:first-child{font-size:92px!important;line-height:1.05!important}
+html.desk .s p,html.desk .s small{line-height:1.35}
+html.desk .s p{font-size:26px}
+html.desk .s button{font-size:25px!important;padding:12px 36px}
+html.desk .s .art{width:100%;max-width:none;max-height:none;height:auto}
+html.desk .s .stk{width:430px;max-height:460px;height:auto}
+/* lock */
+html.desk .s-lock .stk{height:300px;width:auto}
+html.desk .s-lock .dots{font-size:46px}
+html.desk .s-lock .pin{grid-template-columns:repeat(3,104px);gap:18px}
+html.desk .s-lock .pin button{height:104px;padding:0;font-size:40px!important}
+/* hub */
+html.desk .s-hub{width:980px}
+html.desk .s-hub section{padding:30px 24px!important}
+html.desk .s-hub section p{font-size:22px!important}
+html.desk .s-hub h2{font-size:44px!important}
+/* gifts, balloons, cards */
+html.desk .s-gifts .gifts{gap:40px}
+html.desk .s-gifts .gifts button{width:290px}
+html.desk .s-pops .row{flex-wrap:nowrap;gap:26px!important}
+html.desk .s-pops .bal{width:150px;height:190px;font-size:27px!important;padding:0}
+html.desk .s-coup .cards,html.desk .s-when .cards{grid-template-columns:repeat(3,1fr);gap:24px}
+html.desk .s-coup .cards button,html.desk .s-when .cards button{min-height:150px;font-size:28px!important}
+/* story pages */
+html.desk .s .pl{height:440px}
+html.desk .pl .card{font-size:17px;width:48%}html.desk .pl .disc{width:56%}
+html.desk .s .st2{overflow:hidden;border-radius:22px}
+html.desk .s .pl .card button{font-size:22px!important;padding:0 9px;box-shadow:none!important}
+html.desk .s .stack{width:480px;min-height:380px;padding:40px}
+html.desk .s .stack b{font-size:54px}
+html.desk .s .stack p{font-size:32px}
+html.desk .s .paper{max-height:none;font-size:30px;line-height:1.7;padding:36px}
+html.desk .s .hug{width:480px}
+html.desk .s .two{flex-direction:row;justify-content:center;gap:4px}
+html.desk .s .two img{width:240px}
+html.desk .s .two b{margin:0 -10px;font-size:52px}
+html.desk .s .fin{width:100%;max-width:520px;max-height:580px;object-fit:contain}
+/* memories */
+html.desk .s-mem{width:1240px}
+html.desk .s-mem .line{gap:34px;padding:34px 20px 20px;scroll-snap-type:none;cursor:grab;justify-content:safe center;scrollbar-width:none}
+html.desk .s-mem .sq{width:340px}
+/* birthday letter: whole letter on one screen */
+html.desk .s-letter{width:100%;max-width:1500px;height:100%;margin:auto;gap:10px}
+html.desk .s-letter h1{font-size:34px!important;line-height:1.1}
+html.desk .s-letter h1 br{content:'';display:none}html.desk .s-letter h1 i{margin:0}
+html.desk .s-letter button{font-size:18px!important;padding:6px 22px}
+html.desk .s-letter #sl{flex:1 1 0;min-height:0;height:auto;width:100%;max-height:none;overflow:hidden;columns:3;column-gap:40px;column-rule:1px solid #e8b8c7;column-fill:auto;white-space:normal;padding:14px 24px;line-height:1.4}
+html.desk .s-letter #sl p{font:inherit;line-height:inherit;margin:0 0 .55em}
+/* New Year */
+html.desk .s-ny,html.desk .s-nyletter{width:100%;height:100%;margin:0}
+html.desk .s-ny .nyx{height:100%;display:grid;grid-template-columns:1fr auto auto 1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px 16px}
+html.desk .s-ny canvas{grid-column:1/-1;width:100%;height:100%;min-height:0}
+html.desk .s-ny .ny-primary{grid-column:2}
+html.desk .s-ny .ny-quiet{grid-column:3}
+html.desk .s-nyletter .ny-letter-paper{width:min(1400px,100%);padding:2.4vh 48px;overflow:hidden}
+html.desk .s-nyletter h1{font-size:min(56px,7vh)!important;margin:4px 0}
+html.desk .s-nyletter h1 br{display:none}
+html.desk .s-nyletter .ny-rule{margin:1.2vh 0}
+html.desk .s-nyletter .cols{columns:2;column-gap:56px;column-rule:1px solid #dfc9a5;text-align:left}
+html.desk .s-nyletter .cols p{font-size:var(--lf,20px);line-height:1.6;margin:0 0 .7em}
+html.desk .s-nyletter .cols .ny-signoff{font-size:calc(var(--lf,20px)*1.45);margin:.4em 0 0}
+html.desk .s-nyletter .ny-page-actions button{font-size:18px!important;padding:10px 26px}
+</style>
+<script>
+/* Desktop layout. Phones never match this query, so they keep the original design. */
+(()=>{const mq=matchMedia('(min-width:900px) and (min-height:500px) and (orientation:landscape)'),m=document.getElementById('m'),root=document.documentElement;
+const HERO={lock:'',wrong:'',ask:'',no:'',sure:'',hb:'.art,.frames',music:'.pl',cake:'.ck2',bloom:'.st2',love:'.stack',vow:'.paper',hug:'.hug',mine:'.two',end:'.fin'};
+const phoneFit=fit;
+function deskFit(){const el=m.firstElementChild;if(!el)return;
+if(cur=='ny'){el.style.zoom=1;return}
+if(cur=='letter'||cur=='nyletter'){el.style.zoom=1;sizeLetter(el);return}
+el.style.zoom=1;const c=getComputedStyle(m),h=m.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),w=m.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+el.style.zoom=Math.min(h/el.offsetHeight,w/el.offsetWidth,2)*.99}
+function sizeLetter(el){const box=el.querySelector(cur=='letter'?'#sl':'.ny-letter-paper');if(!box)return;
+let lo=10,hi=28;for(let i=0;i<9;i++){const f=(lo+hi)/2;if(cur=='letter')box.style.fontSize=f+'px';else box.style.setProperty('--lf',f+'px');
+if(box.scrollWidth>box.clientWidth+1||box.scrollHeight>box.clientHeight+1)hi=f;else lo=f}
+if(cur=='letter')box.style.fontSize=lo+'px';else box.style.setProperty('--lf',lo+'px')}
+fit=()=>mq.matches?deskFit():phoneFit();
+const watch=new ResizeObserver(()=>{if(mq.matches)deskFit()});
+function arrange(){const s=m.querySelector('.s');if(!mq.matches||!s||s.dataset.desk)return;s.dataset.desk=1;
+if(cur=='letter'){const br=s.querySelector('h1 br');if(br)br.after(' \u00a0');const l=s.querySelector('#sl');if(l)l.innerHTML=l.textContent.split(/\n+/).filter(t=>t.trim()).map(t=>`<p>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</p>`).join('')}
+if(cur=='nyletter'){const p=s.querySelector('.ny-letter-paper');if(p){const d=document.createElement('div');d.className='cols';p.querySelectorAll(':scope>p').forEach(x=>d.append(x));p.append(d)}}
+if(cur=='mem'){const l=s.querySelector('.line');l.addEventListener('wheel',e=>{e.preventDefault();l.scrollLeft+=e.deltaY+e.deltaX},{passive:false});
+let x=null;l.onpointerdown=e=>{x=e.clientX;l.setPointerCapture(e.pointerId)};l.onpointermove=e=>{if(x!=null){l.scrollLeft-=(e.clientX-x);x=e.clientX}};l.onpointerup=l.onpointercancel=()=>x=null;l.ondragstart=e=>e.preventDefault();
+const p=[...s.querySelectorAll(':scope>p')].pop();if(p)p.textContent=p.textContent.replace('Swipe along the string','Scroll with the mouse or drag')}
+if(cur in HERO){const kids=[...s.children],pick=HERO[cur];
+const L=document.createElement('div'),R=document.createElement('div');L.className='dl';R.className='dr';
+if(cur=='lock')kids.forEach(k=>(k.matches('.pin')?R:L).append(k));
+else{const hero=kids.find(k=>k.matches(pick||'svg.c,.stk,.seal'));if(!hero){watch.observe(s);deskFit();return}kids.forEach(k=>(k===hero?L:R).append(k))}
+s.classList.add('two-col');s.append(L,R)}
+watch.disconnect();watch.observe(s);deskFit()}
+function mode(){root.classList.toggle('desk',mq.matches)}
+mode();mq.addEventListener('change',()=>{mode();show(cur,1)});
+new MutationObserver(arrange).observe(m,{childList:true,subtree:true});
+addEventListener('resize',fit);document.fonts.ready.then(fit);m.addEventListener('load',()=>fit(),true);arrange()})();
+</script>
+</body></html>
