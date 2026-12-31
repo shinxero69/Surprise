@@ -534,7 +534,7 @@ const leg=(c,x,s,b)=>`<g class="${c}"><rect x="${x}" y="182" width="15" height="
 const arms=(c,s)=>`<g class="arms"><path d="M56 140Q40 176 66 170M104 140Q120 176 94 170" stroke="${c}" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="68" cy="170" r="8" fill="${s}"/><circle cx="92" cy="170" r="8" fill="${s}"/></g>`;
 const him=()=>`${leg('lgA',62,'#2f3247','#1d1a22')}${leg('lgB',83,'#2f3247','#1d1a22')}<path d="M54 122Q80 112 106 122L118 190Q80 201 42 190Z" fill="#c29463" stroke="#2a1a20" stroke-width="2.5"/><path d="M106 122L118 190Q104 194 96 194L94 124Z" fill="#a87a4c"/><path d="M80 134v60" stroke="#7d5732" stroke-width="2"/>${arms('#b4854f','#e9b690')}${head('#efbd96')}<path d="M32 90Q18 36 62 26Q88 8 118 30Q144 48 128 94Q124 72 114 68Q110 78 99 80Q105 64 92 56Q82 74 61 76Q71 64 68 58Q58 74 44 76Q36 80 32 90Z" fill="#241a1f"/><path d="M50 40Q68 26 92 30M66 52Q84 46 92 36M104 36Q122 46 123 62" stroke="#584348" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#ffffff14" stroke="#b59a6c" stroke-width="2"><circle cx="63" cy="89" r="14"/><circle cx="97" cy="89" r="14"/><path d="M77 87q3-3 6 0" fill="none"/></g><path d="M50 122Q80 142 110 122L108 137Q80 154 52 137Z" fill="#8f2f45"/><path d="M96 140l8 34-15 3-5-32Z" fill="#7c253a"/>`;
 const her=()=>`<path d="M80 26C30 26 24 70 30 108C34 130 16 142 24 160C30 174 20 184 30 196C44 206 62 194 60 176C58 160 66 150 66 130L96 130C96 150 104 160 100 176C98 194 118 208 132 196C142 184 128 174 136 160C146 140 126 130 130 108C136 70 130 26 80 26Z" fill="#20161c"/>${leg('lgA',62,'#f3c7a8','#5a2f3c')}${leg('lgB',83,'#f3c7a8','#5a2f3c')}<path d="M57 122Q80 112 103 122L120 188Q80 200 40 188Z" fill="#dc8fa3" stroke="#2a1a20" stroke-width="2.5"/>${arms('#cd7d93','#f8cfb2')}${head('#fbd5ba')}<path d="M80 30C42 32 30 62 32 100C40 86 44 76 46 68C62 70 76 58 82 42C88 62 102 72 118 74C120 82 124 90 129 100C132 60 118 30 80 30Z" fill="#20161c"/><path d="M52 46Q66 34 90 36M38 140q10 14 0 30M122 140q-10 14 0 30" stroke="#594049" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 122Q80 144 108 122L107 135Q80 156 53 135Z" fill="#fbf1de"/><path d="M62 144l-8 30 15 3 6-28Z" fill="#efe1c6"/><g transform="translate(116 52)" fill="#ff86a8">${[0,72,144,216,288].map(r=>`<ellipse cy="-6" rx="4.5" ry="6" transform="rotate(${r})"/>`).join('')}<circle r="3.4" fill="#ffd56a"/></g>`;
-const arm=(d,c,hx,hy,s)=>`<path d="${d}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="9" fill="${s}"/>`;
+window.HIM=him;window.HER=her;const arm=(d,c,hx,hy,s)=>`<path d="${d}" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="9" fill="${s}"/>`;
 const couple=()=>`<svg class="art give shy-no" viewBox="0 0 360 225"><g class="rec"><g transform="translate(20 4)">${him()}</g></g><g class="lean"><g class="her" transform="translate(180 8)">${her()}</g></g><text class="bb" x="168" y="40" font-size="30" fill="#e2657f">♥</text></svg>`;
 const bunch=m.ownerDocument&&window.BUNCH;
 const skinA='#d8a07a',skinB='#fad3bb',L=(a,b,k)=>a+(b-a)*k,E=k=>k<0?0:k>1?1:k*k*(3-2*k);
@@ -570,11 +570,16 @@ if(t>1.4){bunch(n,hx+80,246+bob);hands(hx+80,246+bob,'#b4854f','#efbd96',1)}
 if(k>=0&&k<7){cap.textContent=BQ[k][5];const v=E(u);q('#fly').setAttribute('opacity',u<1?1:0);q('#fly').setAttribute('transform',`translate(${L(SX[k],hx+80,v)} ${L(222,190,v)-60*Math.sin(Math.PI*v)}) rotate(${v*220}) scale(1.6)`);q('#fly').innerHTML=bloomIcon(FC[k])}else q('#fly').setAttribute('opacity',0);
 if(t>9.8&&t<13)cap.textContent='Now, straight to you…';
 if(t<13)requestAnimationFrame(step);else{cap.textContent='He is holding them out to you.';document.getElementById('tk2').hidden=false}}
-else{const k=E(t/1.3);bunch(7,L(94,270,k),246-Math.sin(Math.PI*k)*24);hands(94,246,'#b4854f','#efbd96',1-k);q('#me .arms').setAttribute('opacity',k);
-q('#hr .arms').setAttribute('opacity',k>.5?0:1);if(k>.5)q('#hd').innerHTML+=`<path d="M244 204Q230 254 261 246M296 204Q310 246 279 238" stroke="#cd7d93" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="261" cy="246" r="8" fill="#f8cfb2"/><circle cx="279" cy="238" r="8" fill="#f8cfb2"/>`;
-if(t>1){g.classList.add('took');cap.textContent='You took them. My heart is yours too.'}
-if(t<1.6)requestAnimationFrame(step);else document.getElementById('nx').hidden=false}};requestAnimationFrame(step)}
-S.bloom=()=>T('Flowers','for you')+story()+`<p id="sc">I have a little errand to run…</p><button id="go2">Send him to the flower shop 💐</button><button id="tk2" hidden>Take my flowers 🌷</button><div id="nx" hidden>${B('next ›','coup')}</div>`;
+else{const w=E(t/1.4),give=E((t-1.5)/.8),pull=E((t-2.6)/.9),hx=L(14,104,w),bob=t<1.4?Math.abs(Math.sin(t*9))*-4:0;
+q('#me').setAttribute('transform',`translate(${hx} ${66+bob})`);legs('#me',bob?Math.sin(t*9)*18:0);
+const bx=L(L(hx+80,228,give),270,pull),by=246+bob-Math.sin(Math.PI*give)*4;bunch(7,bx,by);
+q('#me .arms').setAttribute('opacity',pull);q('#hr .arms').setAttribute('opacity',t>1.6?0:1);
+const R=E((t-1.6)/.7),arm=(sx,sy,ex,ey,c,s)=>`<path d="M${sx} ${sy}Q${(sx+ex)/2} ${Math.max(sy,ey)+26} ${ex} ${ey}" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="8" fill="${s}"/>`;
+let s='';if(pull<1)s+=`<g opacity="${1-pull}">${arm(hx+54,204,L(bx-9,hx+62,pull),by,'#b4854f','#efbd96')}${arm(hx+106,204,L(bx+4,hx+98,pull),by-6,'#b4854f','#efbd96')}</g>`;
+if(t>1.6)s+=arm(244,204,L(258,bx-6,R),L(236,by+10,R),'#cd7d93','#f8cfb2')+arm(296,204,L(282,bx+13,R),L(236,by-2,R),'#cd7d93','#f8cfb2');q('#hd').innerHTML=s;
+if(t>2.8){g.classList.add('took');cap.textContent='You took them. My heart is yours too.'}
+if(t<3.6)requestAnimationFrame(step);else document.getElementById('nx').hidden=false}};requestAnimationFrame(step)}
+window.SHOP=shop;window.STREET=street;window.ICON=bloomIcon;window.FC=FC;window.SX=SX;S.bloom=()=>T('Flowers','for you')+story()+`<p id="sc">I have a little errand to run…</p><button id="go2">Send him to the flower shop 💐</button><button id="tk2" hidden>Take my flowers 🌷</button><div id="nx" hidden>${B('next ›','coup')}</div>`;
 addEventListener('click',e=>{const id=e.target.id;if(id=='go2'||id=='tk2'){e.target.hidden=true;play(document.querySelector('.st'),id=='go2'?'go':'take')}},true);
 const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
 S.music=()=>T('A playlist','for you')+`<div class="pl ${a.paused?'':'playing'}"><div class="card"><img src="${IMG.gif}" alt=""><b>Levitating</b><br><small>Dua Lipa</small><div class="bar"><i></i></div><small id="tm">0:00</small><div style="text-align:center"><button id="rw">⏮</button><button id="pp">⏯</button><button id="ff">⏭</button></div></div><div class="disc"></div>${[['62%','0'],['86%','14px'],['70%','205px'],['90%','190px']].map(([x,y],i)=>`<span class="note" style="left:${x};top:${y};animation-delay:-${i}s">${i%2?'♫':'♪'}</span>`).join('')}</div>`+B('Open your gifts ›','gifts');
@@ -626,7 +631,13 @@ x.globalCompositeOperation='lighter';
 rockets=rockets.filter(r=>{r.y-=7;x.fillStyle='#ffe9b0';x.fillRect(r.x,r.y,2,12);if(r.y<=r.ty){burst(r.x,r.y,r.h);return false}return true});
 parts=parts.filter(p=>(p.l-=.012)>0);for(const p of parts){const ox=p.x,oy=p.y;p.vx*=.975;p.vy=p.vy*.975+.022;p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.l;x.strokeStyle=p.c;x.lineWidth=2.2*p.l+.4;x.beginPath();x.moveTo(ox-p.vx*2,oy-p.vy*2);x.lineTo(p.x,p.y);x.stroke()}
 x.globalAlpha=1;x.globalCompositeOperation='source-over';
-if(t>6){const k=Math.min(1,(t-6)/2.2),e=1-(1-k)**3;x.shadowColor='#ffcf6b';x.shadowBlur=8;for(const[tx,ty,sx,sy,r]of digits){x.fillStyle=r<.8?'#ffe3a0':'#fff';x.beginPath();x.arc(sx+(tx-sx)*e,sy+(ty-sy)*e,1.7+Math.sin(t*5+r*30)*.5,0,7);x.fill()}x.shadowBlur=0}
+if(t>5.1){const cx=W/2,cy=H*.17+55;x.globalCompositeOperation='lighter';
+if(t<6){const k=(t-5.1)/.9,y=H-60+(cy-H+60)*(1-(1-k)**2);x.fillStyle='#ffe9b0';for(let i=0;i<9;i++){x.globalAlpha=1-i/9;x.beginPath();x.arc(cx+Math.sin(i+t*20)*1.5,y+i*8,3-i*.25,0,7);x.fill()}}
+else{const k=Math.min(1,(t-6)/1.5),e=1-(1-k)**4,HUE=['#ff6f9c','#ffd36e','#ff9fc0','#fff1c4'];if(t<6.5){x.globalAlpha=(6.5-t)*2;x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,(t-6)*120,0,7);x.fill()}
+for(const[tx,ty,sx,sy,r]of digits){const X=cx+(tx-cx)*e,Y=cy+(ty-cy)*e-Math.sin(k*3.14)*14*r,col=HUE[r*4|0];
+if(k<1){x.globalAlpha=1-k*.7;x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();x.moveTo(cx+(X-cx)*.7,cy+(Y-cy)*.7);x.lineTo(X,Y);x.stroke()}
+x.globalAlpha=.75+.25*Math.sin(t*7+r*40);x.fillStyle=col;x.beginPath();x.arc(X,Y,1.9,0,7);x.fill();if(k==1&&Math.sin(t*3+r*90)>.985){x.fillStyle='#fff';x.fillRect(X-5,Y-.6,10,1.2);x.fillRect(X-.6,Y-5,1.2,10)}}}
+x.globalAlpha=1;x.globalCompositeOperation='source-over'}
 x.textAlign='center';x.fillStyle='#fff';
 if(t<3){const s=1+(1-t%1)*.5;x.globalAlpha=1-t%1*.6;x.font=`700 ${90*s}px Georgia`;x.fillText(3-(t|0),W/2,H*.38);x.globalAlpha=1}
 if(t>7.5){x.globalAlpha=Math.min(1,(t-7.5)/1.5);x.font=`italic ${Math.min(32,W*.075)}px Georgia,serif`;x.fillStyle='#ffd9e4';x.fillText('Happy New Year, my Ireen',W/2,H*.43,W-20);x.globalAlpha=1}
@@ -634,4 +645,70 @@ couple(t);requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
 new MutationObserver(()=>{const c=m.querySelector('#nyc');if(c&&!c.dataset.r){c.dataset.r=1;requestAnimationFrame(()=>scene(c))}}).observe(m,{childList:true,subtree:true})})();
 </script>
-<style>.s .art image{animation:none!important;transform:none!important}.s .art image.bnew{animation:bfade .9s ease-out both!important}.s .art.give image.bnew{animation:none!important}@keyframes bfade{from{opacity:0}}</style><style>.art.st{max-height:44vh;width:100%}.st .blush{opacity:.45}.st.took .her .blush{opacity:.85}</style><script>requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById("boot").remove();dispatchEvent(new Event("resize"))}))</script></body></html>
+<style>.s .art image{animation:none!important;transform:none!important}.s .art image.bnew{animation:bfade .9s ease-out both!important}.s .art.give image.bnew{animation:none!important}@keyframes bfade{from{opacity:0}}</style><style>.art.st{max-height:44vh;width:100%}.st .blush{opacity:.45}.st.took .her .blush{opacity:.85}</style><script>requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById("boot").remove();dispatchEvent(new Event("resize"))}))</script><style>.art.feed{width:100%;max-height:44vh}.feed .blush{opacity:.45}.feed.yum .her .op{opacity:0}.feed.yum .her .shut{opacity:1}.feed.yum .her .blush{opacity:.9}</style>
+<script>
+(()=>{const m=document.getElementById('m'),E=k=>k<0?0:k>1?1:k*k*(3-2*k),L=(a,b,k)=>a+(b-a)*k;
+new MutationObserver(()=>{const c=m.querySelector('svg.cake.cut');if(!c||c.dataset.f)return;c.dataset.f=1;const b=document.createElement('button');b.id='feed';b.textContent='Feed her a bite 🍰';b.onclick=ev=>{ev.stopPropagation();b.remove();start(c)};setTimeout(()=>{if(c.isConnected)c.after(b)},2600)}).observe(m,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+function start(cake){const cf=cake.style.getPropertyValue('--cf')||'#f0607f',box=document.createElement('div');box.style.width='100%';
+const slice=`<path d="M-17 -6L17-12V10L-17 12Z" fill="#f6d3a8"/><path d="M-17 2L17-2" stroke="#fff6ea" stroke-width="4"/><path d="M-17-6L17-12" stroke="${cf}" stroke-width="7"/><circle cx="4" cy="-18" r="6" fill="#c8243f"/>`;
+box.innerHTML=`<svg class="art feed" viewBox="0 0 360 280"><rect width="360" height="280" rx="22" fill="#fde9ea"/><g id="f-me">${HIM()}</g><g class="her" id="f-her">${HER()}<ellipse id="mo" cx="80" cy="107" rx="8" ry="0" fill="#7a1f35"/></g><rect y="212" width="360" height="68" fill="#c99a78"/><rect y="212" width="360" height="9" fill="#e3bd9c"/><g transform="translate(180 212)"><ellipse rx="66" ry="10" fill="#fff"/><path d="M-50-42V-4Q0 10 50-4V-42Z" fill="#fbe3cf"/><ellipse cy="-42" rx="50" ry="12" fill="${cf}"/><path id="gap" d="M0-42L-13-31Q0-28 13-31Z" fill="#e2ab7c" opacity="0"/><g stroke="#fbe3b0" stroke-width="4"><path d="M-22-44v-18M0-47v-18M22-44v-18"/></g></g><g id="f-arm"></g><g id="piece" opacity="0">${slice}</g></svg><p id="f-cap">Let me cut the first piece for you…</p>`;
+cake.style.display='none';cake.after(box);const w=m.querySelector('#w');if(w)w.style.display='none';const g=box.firstChild,q=s=>g.querySelector(s),t0=performance.now();
+const step=now=>{if(!g.isConnected)return;const t=(now-t0)/1000,lean=E((t-2.2)/1),back=E((t-7)/1),hx=L(6,58,lean*(1-back)),chew=(t>4.3&&t<5.3)||(t>6.1&&t<7)?Math.sin(t*16)*2.5:0;
+q('#f-me').setAttribute('transform',`translate(${hx} 36)`);q('#f-her').setAttribute('transform',`translate(194 ${36+chew})`);q('#f-me .arms').setAttribute('opacity',0);
+const mouth=[274,143];let hand,tool='',p=null,s=1;
+if(t<1.9){const cut=t<.4?0:Math.abs(Math.sin((t-.4)*4.2));hand=[L(120,172,E(t/.4)),140+cut*22];tool=`<path d="M${hand[0]+4} ${hand[1]}l22 24 5-6-19-24Z" fill="#dfe6ec" stroke="#8d9aa6"/>`}
+else{const lift=E((t-2.4)/1.4),away=E((t-6)/.3)*E(1),tip=[L(180,mouth[0]-6,lift),L(176,mouth[1]+4,lift)];if(t>5.3&&t<6.1)tip[0]-=Math.sin((t-5.3)/.8*Math.PI)*16;
+hand=[L(tip[0]-30,hx+100,back),L(tip[1]+22,196,back)];tool=`<path d="M${hand[0]} ${hand[1]}L${tip[0]-6} ${tip[1]+8}" stroke="#b9c2cb" stroke-width="4" stroke-linecap="round"/>`;p=tip;s=t>6.1?0:t>4.3?.6:1;q('#gap').setAttribute('opacity',1)}
+q('#f-arm').innerHTML=`<path d="M${hx+52} 176Q${hx+40} 214 ${hx+66} 204M${hx+104} 176Q${(hx+104+hand[0])/2} ${Math.max(176,hand[1])+28} ${hand[0]} ${hand[1]}" stroke="#b4854f" stroke-width="14" fill="none" stroke-linecap="round"/>${back<1?tool:''}<circle cx="${hand[0]}" cy="${hand[1]}" r="8.5" fill="#efbd96"/>`;
+q('#piece').setAttribute('opacity',p&&s?1:0);if(p)q('#piece').setAttribute('transform',`translate(${p[0]} ${p[1]}) scale(${s})`);
+q('#mo').setAttribute('ry',(t>3.2&&t<4.3)||(t>5.5&&t<6.1)?9:0);g.classList.toggle('yum',t>4.3);
+box.querySelector('#f-cap').textContent=t<1.9?'Let me cut the first piece for you…':t<4.3?'Now open your mouth… aaa':t<6.4?'One more bite 🙂':'Yummy ♥ Happy Birthday, my Ireen';
+if(t<8.2)requestAnimationFrame(step)};requestAnimationFrame(step)}})();
+</script>
+<style>.art.st2,.art.ck2{width:100%;max-height:46vh}.st2 .blush,.ck2 .blush{opacity:.45}.st2.happy .her .blush,.ck2.happy .her .blush{opacity:.9}.shutme .her .op{opacity:0}.shutme .her .shut{opacity:1}</style>
+<script>
+(()=>{const m=document.getElementById('m'),E=k=>k<0?0:k>1?1:k*k*(3-2*k),L=(a,b,k)=>a+(b-a)*k;
+const arm=(sx,sy,hx,hy,c,s,sag=20)=>`<path d="M${sx} ${sy}Q${(sx+hx)/2} ${Math.max(sy,hy)+sag} ${hx} ${hy}" stroke="${c}" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="8" fill="${s}"/>`;
+const C1='#b4854f',K1='#efbd96',C2='#cd7d93',K2='#f8cfb2';
+function loop(g,fn){const t0=performance.now(),step=now=>{if(!g.isConnected)return;if(fn((now-t0)/1000)!==false)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const bq=(q,o,n,x,y)=>{if(o.n!==n){o.n=n;q('#bq').innerHTML=`<g transform="scale(.44)">${BUNCH(n)}</g>`;q('#bq').setAttribute('opacity',1)}q('#bq').setAttribute('transform',`translate(${x-44} ${y-79})`)};
+const legs=(q,a)=>{q('#me .lgA').setAttribute('transform',`rotate(${a} 70 184)`);q('#me .lgB').setAttribute('transform',`rotate(${-a} 90 184)`)};
+S.bloom=()=>T('Flowers','for you')+`<svg class="art st2" viewBox="0 0 360 300"><rect width="360" height="300" rx="22" fill="#fde9ea"/><svg width="360" height="300"><g id="shop">${SHOP()}</g><g id="street" transform="translate(360 0)">${STREET}</g><rect y="280" width="360" height="20" fill="#cfa98f"/><g id="hr" class="her" transform="translate(400 66)">${HER()}</g><g id="me" transform="translate(-170 66)">${HIM()}</g><g id="bq"></g><g id="hd"></g></svg></svg><p id="sc">I have a little errand to run for you…</p><button id="acc" hidden>Accept the flowers 🌷</button><div id="nx" hidden>${B('next ›','coup')}</div>`;
+function shopStory(g){const q=s=>g.querySelector(s),P=s=>m.querySelector(s),o={};
+const me=(x,walk,t)=>{const b=walk?-Math.abs(Math.sin(t*10))*4:0;q('#me').setAttribute('transform',`translate(${x} ${66+b})`);legs(q,walk?Math.sin(t*10)*18:0);return b};
+const cxOf=k=>Math.max(52,SX[k]-46);
+loop(g,t=>{q('#me .arms').setAttribute('opacity',0);let cx,hand,fl='';
+if(t<10){const s=Math.max(0,t-.8),k=Math.min(6,Math.floor(s/1.3)),u=Math.min(1,(s-k*1.3)/1.3),from=k?cxOf(k-1):-60,w=t<.8?0:E(u/.35);
+cx=t<.8?L(-90,-60,t/.8):L(from,cxOf(k),w);me(cx-80,t<.8||(w<1&&from!==cxOf(k)),t);
+const rest=[cx+22,250],pick=[SX[k],220],hold=[cx-6,212];
+if(u<.35)hand=rest;else if(u<.6)hand=[L(rest[0],pick[0],E((u-.35)/.25)),L(rest[1],pick[1],E((u-.35)/.25))];else{const v=E((u-.6)/.35);hand=[L(pick[0],hold[0],v),L(pick[1],hold[1],v)-Math.sin(Math.PI*v)*34];if(u<.95)fl=`<path d="M${hand[0]} ${hand[1]}l0 18" stroke="#4d7f45" stroke-width="3"/><g transform="translate(${hand[0]} ${hand[1]-6}) scale(1.5)">${ICON(FC[k])}</g>`}
+const n=t<.8?0:u>=.95?k+1:k;bq(q,o,n,cx-12,246);if(t>.8)P('#sc').textContent=n?BQ[n-1][5]:'Let me pick the best ones…';
+q('#hd').innerHTML=arm(cx-26,204,cx-21,246,C1,K1,12)+arm(cx+26,204,hand[0],hand[1],C1,K1,14)+fl}
+else{const w=E((t-10)/3),near=E((t-13)/1.2),give=E((t-14.2)/.8),x=L(L(cxOf(6),94,w),184,near),walk=(t<13)||(t<14.2);const b=me(x-80,walk,t);
+q('#shop').setAttribute('transform',`translate(${-380*w} 0)`);q('#street').setAttribute('transform',`translate(${360*(1-w)} 0)`);q('#hr').setAttribute('transform',`translate(${L(400,190,w)} 66)`);
+const bx=L(x-12*(1-w),228,give),by=246+b;bq(q,o,7,bx,by);q('#hd').innerHTML=arm(x-26,204,bx-9,by,C1,K1)+arm(x+26,204,bx+9,by-8,C1,K1);
+P('#sc').textContent=t<13?'Now, straight to you…':'These are for you, Ireen.';if(t>=15.1){P('#acc').hidden=false;return false}}})}
+function accept(g){const q=s=>g.querySelector(s),o={};
+loop(g,t=>{const reach=E(t/.7),pull=E((t-.8)/.9),bx=L(228,270,pull),by=246;bq(q,o,7,bx,by);q('#hr .arms').setAttribute('opacity',0);
+q('#hd').innerHTML=(pull<1?`<g opacity="${1-pull}">${arm(158,204,L(bx-9,166,pull),by,C1,K1)}${arm(210,204,L(bx+9,202,pull),by-8,C1,K1)}</g>`:'')+arm(244,204,L(258,bx-7,reach),L(236,by+8,reach),C2,K2)+arm(296,204,L(282,bx+12,reach),L(236,by-4,reach),C2,K2);
+q('#me .arms').setAttribute('opacity',pull);if(t>1){g.classList.add('happy','shutme');m.querySelector('#sc').textContent='You took them. My heart is yours too.'}
+if(t>2){m.querySelector('#nx').hidden=false;return false}})}
+const CX=[158,180,202];
+S.cake=()=>T('MAKE A','WISH')+`<svg class="art ck2" viewBox="0 0 360 290"><rect width="360" height="290" rx="22" fill="#fde9ea"/><g id="me" transform="translate(56 36)">${HIM()}</g><g class="her" transform="translate(170 36)"><g id="hh">${HER()}<ellipse id="mo" cx="80" cy="107" rx="7" ry="0" fill="#7a1f35"/></g></g><rect y="240" width="360" height="50" fill="#c99a78"/><rect y="240" width="360" height="8" fill="#e3bd9c"/><ellipse cx="180" cy="244" rx="52" ry="8" fill="#fff"/><path d="M140 216V240Q180 252 220 240V216Z" fill="#fbe3cf"/><ellipse cx="180" cy="216" rx="40" ry="9" fill="#f0607f"/><path id="gap" d="M180 216L169 224Q180 227 191 224Z" fill="#e2ab7c" opacity="0"/>${CX.map(x=>`<path d="M${x} 216v-16" stroke="#fbe3b0" stroke-width="4"/><path class="fl" d="M${x} 186q7 10 0 13q-7-3 0-13Z" fill="#ffb02e"/>`).join('')}<g id="air"></g><g id="hd"></g></svg><p id="cc">Happy Birthday… make a wish ♥</p><button id="rep" hidden>watch again ↻</button>`+B('back to gifts','gifts');
+function cakeStory(g){const q=s=>g.querySelector(s),cap=s=>m.querySelector('#cc').textContent=s,fl=[...g.querySelectorAll('.fl')];
+loop(g,t=>{q('#me .arms').setAttribute('opacity',0);const blow=t>1.8&&t<2.9,open=(t>6.1&&t<6.7)||(t>7.7&&t<8.3),eat=(t>6.7&&t<7.7)||t>8.3;
+g.classList.toggle('shutme',t<1.8||eat);g.classList.toggle('happy',t>6.7);q('#mo').setAttribute('ry',open?9:blow?5:0);q('#mo').setAttribute('rx',blow?5:7);
+q('#hh').setAttribute('transform',`translate(${blow?-6:0} ${blow?5:eat&&t<9.2?Math.sin(t*16)*2:0})`);
+fl.forEach((f,i)=>{const out=t>2.2+(2-i)*.2;f.setAttribute('opacity',out?0:1);f.setAttribute('transform',blow?`translate(${-4} 0)`:`translate(0 ${Math.sin(t*14+i)})`)});
+q('#air').innerHTML=blow?[0,1,2].map(i=>`<path d="M${240-i*6} ${152+i*9}q-22 ${6+i*3} -40 ${24}" stroke="#b9d8ee" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="14 10" stroke-dashoffset="${-t*60}"/>`).join(''):'';
+let hx=142,hy=206,tool='',piece=0;
+if(t>3&&t<5.2){const i=E((t-3)/.6);hx=L(142,172,i);hy=L(206,190,i)+(t>3.6?Math.abs(Math.sin((t-3.6)*4))*9:0);tool=`<path d="M${hx+3} ${hy+2}l13 19 6-4-12-18Z" fill="#dfe6ec" stroke="#8d9aa6"/>`;if(t>4.4)q('#gap').setAttribute('opacity',1)}
+else if(t>=5.2){const up=E((t-5.2)/.9),back=E((t-8.6)/.8);hx=L(L(172,222,up),142,back);hy=L(L(192,150,up),206,back);piece=t<6.7?1:t<8.3?.6:0;
+tool=back<1?`<path d="M${hx} ${hy}l26 -7" stroke="#aab4be" stroke-width="3.5" stroke-linecap="round"/>`+(piece?`<g transform="translate(${hx+27} ${hy-9}) scale(${piece*.6})"><path d="M-17-6L17-12V10L-17 12Z" fill="#f6d3a8"/><path d="M-17-6L17-12" stroke="#f0607f" stroke-width="8"/><circle cx="3" cy="-17" r="6" fill="#c8243f"/></g>`:''):''}
+q('#hd').innerHTML=arm(108,176,126,212,C1,K1,6)+tool+arm(160,176,hx,hy,C1,K1,t<5.2?4:14);
+cap(t<1.8?'Happy Birthday… make a wish ♥':t<3?'Fuuu… 🌬️':t<5.2?'Now let me cut the first piece…':t<6.7?'Here, open your mouth… aaa':t<8.4?'One more bite 🙂':'Yummy ♥ Happy Birthday, my Ireen');
+if(t>9.6){m.querySelector('#rep').hidden=false;return false}})}
+new MutationObserver(()=>{const a=m.querySelector('.st2:not([data-r])');if(a){a.dataset.r=1;setTimeout(()=>shopStory(a),600)}const c=m.querySelector('.ck2:not([data-r])');if(c){c.dataset.r=1;setTimeout(()=>cakeStory(c),600)}}).observe(m,{childList:true,subtree:true});
+addEventListener('click',e=>{if(e.target.id=='acc'){e.target.hidden=true;accept(m.querySelector('.st2'))}if(e.target.id=='rep'){e.target.hidden=true;const c=m.querySelector('.ck2');c.querySelector('#gap').setAttribute('opacity',0);cakeStory(c)}},true)})();
+</script>
+</body></html>
